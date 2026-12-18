@@ -8,6 +8,7 @@
     "node": ">=18"
   },
   "scripts": {
+    "prepare": "node scripts/prepare.js",
     "test": "node --test"
   }
 }

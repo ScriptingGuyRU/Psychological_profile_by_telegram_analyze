@@ -27,19 +27,22 @@
 
 После этого попросите агента: *«Сделай психологический разбор моих переписок по скиллу psychological-profile-by-telegram, файлы лежат в exports/»*.
 
-## Ручной запуск подготовки данных
+## Автоматическая подготовка данных (одна команда)
 
-Если хотите сначала проверить очистку и нарезку сами:
+Очистка JSON и нарезка на сегменты запускаются вместе — вручную по шагам ничего вводить не нужно:
+
+1. Положите JSON-экспорты в папку `exports/` (можно прямо папками вида `exports/Partner/result.json`, `exports/Mom/result.json`).
+2. Запустите одну команду из папки репозитория:
 
 ```bash
-# 1. Очистка JSON: остаются только date, from, to и text (экономия ~60–80% токенов)
-node scripts/clean.js exports -o analysis/cleaned --owner "Ваше Имя"
-
-# 2. Нарезка на сегменты по ~250 000 знаков + manifest.json
-node scripts/split.js analysis/cleaned -o analysis/segments --max-chars 250000
+node scripts/prepare.js exports --owner "Ваше Имя"
+# или через npm:
+npm run prepare -- exports --owner "Ваше Имя"
 ```
 
-Дальше агент запускает сегментных субагентов (`prompts/segment-analyst.md`), сводит портреты по чатам (`prompts/person-synthesis.md`) и пишет финальный отчёт из 7 файлов (`prompts/final-synthesis.md`) в `analysis/report/`.
+На Windows можно просто **дважды кликнуть по `prepare.bat`**: при первом запуске он сам создаст папку `exports/`, а после повторного клика очистит переписки (оставив только дату и время, отправителя, получателя и текст) и нарежет сегменты по ~250 000 знаков в `analysis/segments/` с `manifest.json`.
+
+Если какой-то чат больше 8 МБ, скрипт сообщит об этом и обработает остальные. Дальше агент запускает сегментных субагентов (`prompts/segment-analyst.md`), сводит портреты по чатам (`prompts/person-synthesis.md`) и пишет финальный отчёт из 7 файлов (`prompts/final-synthesis.md`) в `analysis/report/`.
 
 ## Приватность
 
