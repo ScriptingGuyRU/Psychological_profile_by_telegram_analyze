@@ -1,0 +1,15 @@
+# Личные данные и результаты анализа — никогда не коммитить
+exports/
+chats/
+cleaned/
+segments/
+analysis/
+output/
+*.cleaned.json
+result.json
+
+# Служебное
+node_modules/
+.DS_Store
+.qwen/
+.superpowers/

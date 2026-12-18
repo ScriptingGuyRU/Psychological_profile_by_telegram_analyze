@@ -1,0 +1,13 @@
+{
+  "name": "psychological-profile-by-telegram-analyze",
+  "version": "1.0.0",
+  "description": "Скилл и конвейер для глубокого психологического анализа переписок Telegram через ИИ-агентов",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
